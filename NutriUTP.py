@@ -1,7 +1,5 @@
 from datetime import date
 
-# --- 1. LÓGICA DE NEGOCIO ---
-
 class Plato:
     def __init__(self, nombre, precio_base, es_vegetariano=False):
         self.nombre = nombre
@@ -47,8 +45,6 @@ class ProcesadorVenta:
         print(f"TOTAL NETO:    ${total:,.0f}")
         print(f"{'='*35}\n")
 
-# --- 2. INTERFAZ DE USUARIO CON VALIDACIÓN ---
-
 class InterfazUsuario:
     """Responsabilidad: Manejar la interacción y validar entradas."""
     
@@ -57,7 +53,6 @@ class InterfazUsuario:
         print(">>> INICIO DE SESIÓN NUTRI-UTP <<<")
         identificacion = input("Identificación (ID): ")
         
-        # Validación de Subsidio
         opciones_validas = ["A", "B", "C", "PARTICULAR"]
         while True:
             print(f"\nOpciones de subsidio: {', '.join(opciones_validas)}")
@@ -68,23 +63,17 @@ class InterfazUsuario:
             else:
                 print(f"[ERROR] '{subsidio}' no es una opción válida. Intente de nuevo.")
 
-        # Validación de opción vegetariana
         opcion_veg = input("\n¿Desea el menú vegetariano? (S/N): ").lower() == 's'
         
         return identificacion, subsidio, opcion_veg
 
-# --- 3. ORQUESTACIÓN ---
-
 if __name__ == "__main__":
-    # 1. Configurar el menú del día
     menu = MenuDia()
     menu.agregar_plato(Plato("Almuerzo Estándar", 12500, False))
     menu.agregar_plato(Plato("Lasaña de Berenjena", 11000, True))
 
-    # 2. Capturar datos con validación activa
     id_est, tipo_sub, es_veg = InterfazUsuario.capturar_datos()
 
-    # 3. Procesar y mostrar resultado
     estudiante = Comensal(id_est, tipo_sub)
     plato_elegido = menu.seleccionar_opcion(es_veg)
     
